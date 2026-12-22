@@ -17,39 +17,34 @@ export default function App() {
   )
 
   // Background music
-  useEffect(() => {
-    const music = new Audio('/music/song.mp3')
+useEffect(() => {
+  const music = new Audio('/music/song.mp3')
 
-    music.preload = 'auto'
-    music.loop = true
-    music.volume = 0.5
+  music.loop = true
+  music.volume = 0.5
+  music.preload = 'auto'
 
-    // Start immediately after first user interaction
-    const startMusic = () => {
-      music.play()
-        .then(() => {
-          console.log('Background music started! 🎵')
-        })
-        .catch((error) => {
-          console.log('Music playback error:', error)
-        })
+  const startMusic = async () => {
+    try {
+      await music.play()
+      console.log('Background music started! 🎵')
 
       document.removeEventListener('pointerdown', startMusic)
-      document.removeEventListener('keydown', startMusic)
+    } catch (error) {
+      console.log('Music playback error:', error)
     }
+  }
 
-    document.addEventListener('pointerdown', startMusic)
-    document.addEventListener('keydown', startMusic)
+  // Start music only when the user clicks or taps
+  document.addEventListener('pointerdown', startMusic)
 
-    return () => {
-      music.pause()
-      music.removeAttribute('src')
-      music.load()
+  return () => {
+    music.pause()
+    music.src = ''
 
-      document.removeEventListener('pointerdown', startMusic)
-      document.removeEventListener('keydown', startMusic)
-    }
-  }, [])
+    document.removeEventListener('pointerdown', startMusic)
+  }
+}, [])
 
   // Flower animation
   useEffect(() => {
